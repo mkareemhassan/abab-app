@@ -95,6 +95,36 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final list = <Widget>[
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF0B1F3A), Color(0xFF13335C), Color(0xFF1D4A85)]),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Column(children: [
+          const Text('جعان؟ محتاج حاجة؟',
+              style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 4),
+          const Text('اطلب أوردرك في أي مركز وتابعه لحد باب البيت',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Color(0xE6FFFFFF), fontSize: 14)),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white, foregroundColor: const Color(0xFFFF6B1A)),
+              onPressed: () => widget.onOrder(null),
+              child: const Text('اكتب أوردرك مباشرة'),
+            ),
+          ),
+        ]),
+      ),
+      const SizedBox(height: 12),
       TextField(
         onChanged: onSearch,
         decoration: const InputDecoration(
